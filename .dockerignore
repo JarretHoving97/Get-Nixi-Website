@@ -1,0 +1,7 @@
+.git
+.astro
+.vscode
+node_modules
+dist
+.env
+.env.*
