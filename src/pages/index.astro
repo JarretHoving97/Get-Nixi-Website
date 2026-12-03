@@ -1,17 +1,24 @@
 ---
 import "../styles/global.css";
+const store = import.meta.env.PUBLIC_APP_STORE_URL;
+const steps = [
+  ["Kies je afleiding.", "Selecteer welke apps en websites je tijdens een focussessie wilt blokkeren."],
+  ["Scan je tag.", "Houd je iPhone bij je Nixi Brick of programmeer je eigen NFC-tag vanuit de app."],
+  ["Pak je tijd terug.", "Je selectie blijft geblokkeerd tot je in Nixi opnieuw je tag scant."],
+];
 ---
-
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Nixi — Focus met één scan</title><meta name="description" content="Blokkeer afleidende apps en websites op je iPhone met een NFC-tag. Ontdek Nixi."/><link rel="icon" href="/images/nixi.svg"/></head>
+<body>
+<header><a class="brand" href="/" aria-label="Nixi, home"><img src="/images/nixi.svg" alt=""/>nixi</a><nav><a href="#werking">Hoe het werkt</a><a class="pill" href="#download">Get Nixi ↗</a></nav></header>
+<main>
+<section class="hero" aria-labelledby="headline">
+<div class="copy"><h1 id="headline">Eén scan.<br/><em>Meer focus.</em></h1>
+<p>Even ruimte voor wat je wilt doen. Met Nixi blokkeer je afleidende apps en websites met een tik tegen je NFC-tag.</p>
+<div id="download">
+{store ? <a class="store" href={store}>Download in de <strong>App Store ↗</strong></a> : <button class="store" disabled><small>Binnenkort in de</small><strong>App Store</strong></button>}
+</div></div>
+<div class="stage"><div class="rings" aria-hidden="true"></div><img class="phone front" src="/images/nixi-ready.png" alt="Het Nixi-startscherm met de knop Scan brick."/><img class="phone rear" src="/images/nixi-active.png" alt="Het scherm Focus is actief met geblokkeerde apps en de knop Scan om te stoppen."/></div>
+</section>
+<section class="how" id="werking"><h2>Hoe het werkt</h2><ol>{steps.map(([title, body]) => <li><h3>{title}</h3><p>{body}</p></li>)}</ol></section>
+</main></body></html>
