@@ -1,0 +1,8 @@
+{
+  "applinks": {
+    "details": [{
+      "appIDs": ["K4BTMSB564.com.jarretdevs.Nixi"],
+      "components": [{ "/": "/nfc" }]
+    }]
+  }
+}
