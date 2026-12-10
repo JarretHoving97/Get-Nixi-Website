@@ -2,23 +2,77 @@
 import "../styles/global.css";
 const store = import.meta.env.PUBLIC_APP_STORE_URL;
 const steps = [
-  ["Kies je afleiding.", "Selecteer welke apps en websites je tijdens een focussessie wilt blokkeren."],
-  ["Scan je tag.", "Houd je iPhone bij je Nixi Brick of programmeer je eigen NFC-tag vanuit de app."],
-  ["Pak je tijd terug.", "Je selectie blijft geblokkeerd tot je in Nixi opnieuw je tag scant."],
+  ["Stel je NFC-tag in.", "Stel je eigen tag in via Instellingen in Nixi. Leg hem op een plek waar je voor moet opstaan."],
+  ["Start je pauze.", "Kies welke apps en websites je wilt blokkeren. Tik op ‘Start je pauze’ en houd je iPhone bij je tag."],
+  ["Loop terug naar je tag.", "Wil je je apps en websites weer openen? Loop naar je tag en scan hem opnieuw in Nixi."],
 ];
 ---
 <!doctype html>
-<html lang="nl"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Nixi — Focus met één scan</title><meta name="description" content="Blokkeer afleidende apps en websites op je iPhone met een NFC-tag. Ontdek Nixi."/><link rel="icon" href="/images/nixi.svg"/></head>
+<html lang="nl"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Nixi — Focus met één scan</title><meta name="description" content="Neem een pauze van afleidende apps en websites op je iPhone. Start en stop je pauze met je eigen NFC-tag."/><link rel="icon" href="/images/nixi.svg"/></head>
 <body>
-<header><a class="brand" href="/" aria-label="Nixi, home"><img src="/images/nixi.svg" alt=""/>nixi</a><nav><a href="#werking">Hoe het werkt</a><a class="pill" href="#download">Get Nixi ↗</a></nav></header>
+<header><a class="brand" href="/" aria-label="Nixi, startpagina"><img src="/images/nixi.svg" alt=""/>nixi</a><nav><a href="#werking">Hoe het werkt</a><a class="pill" href="#download">Download ↗</a></nav></header>
 <main>
 <section class="hero" aria-labelledby="headline">
 <div class="copy"><h1 id="headline">Eén scan.<br/><em>Meer focus.</em></h1>
-<p>Even ruimte voor wat je wilt doen. Met Nixi blokkeer je afleidende apps en websites met een tik tegen je NFC-tag.</p>
+<p>Neem even pauze van afleidende apps en websites. Scan je NFC-tag om ze te blokkeren. Wil je ze weer openen? Dan loop je terug naar je tag.</p>
+<p><strong>Je hebt je eigen NFC-tag nodig.</strong> Gebruik een beschrijfbare tag die NDEF ondersteunt, bijvoorbeeld een NTAG213-sticker.</p>
 <div id="download">
 {store ? <a class="store" href={store}>Download in de <strong>App Store ↗</strong></a> : <button class="store" disabled><small>Binnenkort in de</small><strong>App Store</strong></button>}
 </div></div>
-<div class="stage"><div class="rings" aria-hidden="true"></div><img class="phone front" src="/images/nixi-ready.png" alt="Het Nixi-startscherm met de knop Scan brick."/><img class="phone rear" src="/images/nixi-active.png" alt="Het scherm Focus is actief met geblokkeerde apps en de knop Scan om te stoppen."/></div>
+<div class="stage">
+  <div class="rings" aria-hidden="true"></div>
+  <img class="phone front" src="/images/nixi-ready.png" width="1206" height="2622" alt="Het lichte Nixi-startscherm met de knop Start je pauze." fetchpriority="high"/>
+  <img class="phone rear" src="/images/nixi-active.png" width="1206" height="2622" alt="Een actieve pauze in donkere modus, met de knop Beëindig je pauze."/>
+</div>
 </section>
 <section class="how" id="werking"><h2>Hoe het werkt</h2><ol>{steps.map(([title, body]) => <li><h3>{title}</h3><p>{body}</p></li>)}</ol></section>
-</main></body></html>
+<section class="app-settings" aria-labelledby="settings-heading">
+  <div class="settings-copy">
+    <h2 id="settings-heading">Jouw Nixi-instellingen</h2>
+    <p>Stel je NFC-tag in, kies een lichte of donkere weergave en zet trilfeedback naar wens aan of uit.</p>
+  </div>
+  <img class="settings-screen" src="/images/nixi-settings.png" width="1206" height="2622" loading="lazy" decoding="async" alt="Het instellingenscherm van Nixi met de NFC-tag, weergave en trilfeedback."/>
+</section>
+</main>
+<footer class="mx-auto max-w-[1380px] px-[5vw] pb-8"><a class="underline" href="/privacy/">Privacybeleid</a></footer>
+</body></html>
+
+<style>
+  .app-settings {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(24px, 6vw, 88px);
+    padding: clamp(24px, 5vw, 64px);
+    margin-bottom: clamp(44px, 6vw, 84px);
+    border-radius: 32px;
+    background: #eee2ed;
+  }
+
+  .settings-copy h2 {
+    font-size: clamp(32px, 3vw, 48px);
+    font-weight: 620;
+    letter-spacing: -.06em;
+    line-height: 1.05;
+  }
+
+  .settings-copy p {
+    max-width: 34ch;
+    margin-top: 16px;
+    color: #54574e;
+    line-height: 1.55;
+  }
+
+  .settings-screen {
+    width: clamp(168px, 24vw, 244px);
+    height: auto;
+    justify-self: center;
+    border: 4px solid #282821;
+    border-radius: 15% / 7%;
+    box-shadow: 0 12px 24px #44314940;
+  }
+
+  @media (max-width: 600px) {
+    .app-settings { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+const store = import.meta.env.PUBLIC_APP_STORE_URL;
 ---
 <!doctype html>
 <html lang="nl">
@@ -11,9 +12,13 @@ import "../styles/global.css";
   <body>
     <header><a class="brand" href="/"><img src="/images/nixi.svg" alt="" />nixi</a></header>
     <main class="copy">
-      <h1>Je Nixi-tag.</h1>
-      <p>Open Nixi en tik op ‘Scan brick’ om je focussessie te starten of te stoppen.</p>
-      <a class="pill" href="/">Bekijk Nixi</a>
+      <h1>Je NFC-tag is ingesteld voor Nixi.</h1>
+      <p>Open Nixi en scan deze tag in de app om je pauze te starten of te beëindigen.</p>
+      {store ? (
+        <a class="pill" href={store}>Download Nixi in de App Store</a>
+      ) : (
+        <a class="pill" href="/">Bekijk Nixi</a>
+      )}
     </main>
   </body>
 </html>
