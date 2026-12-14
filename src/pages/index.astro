@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-const store = import.meta.env.PUBLIC_APP_STORE_URL;
+import { smartBanner, store } from "../appStore";
 const steps = [
   ["Stel je NFC-tag in.", "Stel je eigen tag in via Instellingen in Nixi. Leg hem op een plek waar je voor moet opstaan."],
   ["Start je pauze.", "Kies welke apps en websites je wilt blokkeren. Tik op ‘Start je pauze’ en houd je iPhone bij je tag."],
@@ -8,16 +8,17 @@ const steps = [
 ];
 ---
 <!doctype html>
-<html lang="nl"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Nixi — Focus met één scan</title><meta name="description" content="Neem een pauze van afleidende apps en websites op je iPhone. Start en stop je pauze met je eigen NFC-tag."/><link rel="icon" href="/images/nixi.svg"/></head>
+<html lang="nl"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="apple-itunes-app" content={smartBanner} />
+    <title>Nixi — Focus met één scan</title><meta name="description" content="Neem een pauze van afleidende apps en websites op je iPhone. Start en stop je pauze met je eigen NFC-tag."/><link rel="icon" href="/images/nixi.svg"/></head>
 <body>
-<header><a class="brand" href="/" aria-label="Nixi, startpagina"><img src="/images/nixi.svg" alt=""/>nixi</a><nav><a href="#werking">Hoe het werkt</a><a class="pill" href="#download">Download ↗</a></nav></header>
+<header><a class="brand" href="/" aria-label="Nixi, startpagina"><img src="/images/nixi.svg" alt=""/>nixi</a><nav><a href="#werking">Hoe het werkt</a><a class="pill" href={store}>Download ↗</a></nav></header>
 <main>
 <section class="hero" aria-labelledby="headline">
 <div class="copy"><h1 id="headline">Eén scan.<br/><em>Meer focus.</em></h1>
 <p>Neem even pauze van afleidende apps en websites. Scan je NFC-tag om ze te blokkeren. Wil je ze weer openen? Dan loop je terug naar je tag.</p>
 <p><strong>Je hebt je eigen NFC-tag nodig.</strong> Gebruik een beschrijfbare tag die NDEF ondersteunt, bijvoorbeeld een NTAG213-sticker.</p>
 <div id="download">
-{store ? <a class="store" href={store}>Download in de <strong>App Store ↗</strong></a> : <button class="store" disabled><small>Binnenkort in de</small><strong>App Store</strong></button>}
+<a class="store" href={store}>Download in de <strong>App Store ↗</strong></a>
 </div></div>
 <div class="stage">
   <div class="rings" aria-hidden="true"></div>

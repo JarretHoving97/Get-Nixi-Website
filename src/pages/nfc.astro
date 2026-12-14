@@ -1,12 +1,13 @@
 ---
 import "../styles/global.css";
-const store = import.meta.env.PUBLIC_APP_STORE_URL;
+import { smartBanner, store } from "../appStore";
 ---
 <!doctype html>
 <html lang="nl">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="apple-itunes-app" content={smartBanner} />
     <title>NFC-tag voor Nixi</title>
   </head>
   <body>
@@ -14,11 +15,7 @@ const store = import.meta.env.PUBLIC_APP_STORE_URL;
     <main class="copy">
       <h1>Je NFC-tag is ingesteld voor Nixi.</h1>
       <p>Open Nixi en scan deze tag in de app om je pauze te starten of te beëindigen.</p>
-      {store ? (
-        <a class="pill" href={store}>Download Nixi in de App Store</a>
-      ) : (
-        <a class="pill" href="/">Bekijk Nixi</a>
-      )}
+      <a class="pill" href={store}>Download Nixi in de App Store</a>
     </main>
   </body>
 </html>
