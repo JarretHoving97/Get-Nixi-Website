@@ -1,14 +1,16 @@
 ---
 import "../styles/global.css";
-import { smartBanner, store } from "../appStore";
+import SEO from "../components/SEO.astro";
+import { store } from "../appStore";
 ---
 <!doctype html>
 <html lang="nl">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="apple-itunes-app" content={smartBanner} />
-    <title>NFC-tag voor Nixi</title>
+    <SEO
+      title="NFC-tag ingesteld voor Nixi"
+      description="Je NFC-tag is klaar voor gebruik. Open Nixi op je iPhone en scan de tag om je pauze te starten of te beëindigen."
+      noindex
+    />
   </head>
   <body>
     <header><a class="brand" href="/"><img src="/images/nixi.svg" alt="" />nixi</a></header>

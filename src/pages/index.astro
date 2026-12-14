@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
-import { smartBanner, store } from "../appStore";
+import SEO from "../components/SEO.astro";
+import { store } from "../appStore";
 const steps = [
   ["Stel je NFC-tag in.", "Stel je eigen tag in via Instellingen in Nixi. Leg hem op een plek waar je voor moet opstaan."],
   ["Start je pauze.", "Kies welke apps en websites je wilt blokkeren. Tik op ‘Start je pauze’ en houd je iPhone bij je tag."],
@@ -8,14 +9,19 @@ const steps = [
 ];
 ---
 <!doctype html>
-<html lang="nl"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="apple-itunes-app" content={smartBanner} />
-    <title>Nixi — Focus met één scan</title><meta name="description" content="Neem een pauze van afleidende apps en websites op je iPhone. Start en stop je pauze met je eigen NFC-tag."/><link rel="icon" href="/images/nixi.svg"/></head>
+<html lang="nl">
+  <head>
+    <SEO
+      title="Nixi – Blokkeer apps op je iPhone met een NFC-tag"
+      description="Wil je minder tijd op je iPhone doorbrengen? Met Nixi blokkeer je afleidende apps en websites met je eigen NFC-tag. Scan opnieuw om ze weer te openen."
+    />
+  </head>
 <body>
 <header><a class="brand" href="/" aria-label="Nixi, startpagina"><img src="/images/nixi.svg" alt=""/>nixi</a><nav><a href="#werking">Hoe het werkt</a><a class="pill" href={store}>Download ↗</a></nav></header>
 <main>
 <section class="hero" aria-labelledby="headline">
 <div class="copy"><h1 id="headline">Eén scan.<br/><em>Meer focus.</em></h1>
-<p>Neem even pauze van afleidende apps en websites. Scan je NFC-tag om ze te blokkeren. Wil je ze weer openen? Dan loop je terug naar je tag.</p>
+<p>Scan je NFC-tag om afleidende apps en websites op je iPhone te blokkeren. Wil je ze weer openen? Loop terug naar je tag en scan opnieuw.</p>
 <p><strong>Je hebt je eigen NFC-tag nodig.</strong> Gebruik een beschrijfbare tag die NDEF ondersteunt, bijvoorbeeld een NTAG213-sticker.</p>
 <div id="download">
 <a class="store" href={store}>Download in de <strong>App Store ↗</strong></a>
