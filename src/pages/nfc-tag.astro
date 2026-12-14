@@ -2,14 +2,20 @@
 import PuckRequest from "../components/PuckRequest.astro";
 import Guide from "../layouts/Guide.astro";
 ---
-<Guide title="Een NFC-tag kiezen en instellen voor je iPhone" description="Voor Nixi heb je een beschrijfbare NFC-tag met NDEF-ondersteuning nodig. Een NTAG213-sticker is een geschikte keuze.">
+<Guide title="Zelf een NFC-tag programmeren met je iPhone" description="Met Nixi programmeer je zelf een NFC-sticker om apps en websites te blokkeren. Je hebt alleen je iPhone, Nixi en een beschrijfbare tag nodig.">
   <h2>Waar let je op bij aankoop?</h2>
   <p>Controleer in de productomschrijving of je gegevens op de tag kunt schrijven en of hij NDEF ondersteunt. NDEF is het formaat waarin Nixi informatie op de tag zet. Een tag die je alleen kunt uitlezen, kun je niet zelf instellen.</p>
-  <PuckRequest />
-  <h2>Zo stel je de tag in</h2>
-  <p>Open Nixi op je iPhone en ga naar <strong>Instellingen → NFC-tag instellen</strong>. Volg de aanwijzingen in de app en houd je iPhone bij de tag wanneer Nixi daarom vraagt.</p>
+  <p>Een NTAG213-sticker is een geschikte keuze.</p>
+  <h2 id="programmeren">Zo programmeer je de NFC-tag met Nixi</h2>
+  <p><strong>Gebruik een lege tag of eentje waarvan je de inhoud kunt missen.</strong> Als Nixi de tag programmeert, vervangt de app de bestaande inhoud.</p>
+  <ol class="list-decimal pl-6">
+    <li><p>Open Nixi en ga naar <strong>Instellingen → NFC-tag instellen</strong>.</p></li>
+    <li><p>Tik op <strong>NFC-tag instellen</strong>. Houd de bovenkant van je iPhone bij één tag tegelijk.</p></li>
+    <li><p>Houd je iPhone stil tot je de melding ‘Je NFC-tag is klaar voor Nixi’ ziet. Je kunt de tag nu gebruiken om een pauze te starten en te stoppen.</p></li>
+  </ol>
   <h2>Test je sticker voordat je hem vastplakt</h2>
   <p>Leg de sticker met het beschermpapier er nog op waar je hem wilt gebruiken. Kies een app die je even kunt missen en start een pauze met de tag. Scan opnieuw om te controleren of je de app weer kunt openen.</p>
   <h2>Thuis en op je werk</h2>
   <p>Je kunt meerdere tags instellen. Leg er bijvoorbeeld één in de hal en één bij de koffiehoek op kantoor. Ben je een tag kwijt? Je kunt via dezelfde instelling een nieuwe tag programmeren.</p>
+  <PuckRequest />
 </Guide>

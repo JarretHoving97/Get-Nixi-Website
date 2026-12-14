@@ -109,12 +109,22 @@ const steps = [
     </details>
   </div>
 </section>
+<section class="story" aria-labelledby="story-title">
+  <h2 id="story-title">Het begon met een <em>kerstcadeau.</em></h2>
+  <p>Toen ik Nikki vroeg wat ze voor kerst wilde, liet ze me een puck van € 80 zien om minder te scrollen. Ik vroeg me af of een simpele NFC-sticker ook zou werken.</p>
+  <a href="/over-nixi/">Lees het verhaal achter Nixi →</a>
+</section>
 <Guides />
 </main>
 <footer class="mx-auto max-w-[1380px] px-[5vw] pb-8"><a class="underline" href="/privacy/">Privacybeleid</a></footer>
 </body></html>
 
 <style>
+  .story { margin-bottom: clamp(44px, 6vw, 84px); padding: clamp(24px, 5vw, 64px); border-radius: 28px; background: #eee2ed; }
+  .story h2 { font-size: clamp(30px, 4vw, 56px); font-weight: 620; line-height: 1.08; letter-spacing: -.055em; }
+  .story em { font-family: Georgia, serif; font-weight: 400; color: #65536b; }
+  .story p { max-width: 56ch; margin-block: 18px; font-size: 18px; line-height: 1.55; color: #54574e; }
+  .story a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
   .app-settings {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
