@@ -1,0 +1,25 @@
+---
+const guides = [
+  ["/apps-blokkeren-iphone/", "Apps blokkeren op je iPhone"],
+  ["/schermtijd-verminderen/", "Je schermtijd verminderen"],
+  ["/nfc-tag/", "Een NFC-tag kiezen en instellen"],
+  ["/fysieke-appblokker/", "Je eigen NFC-tag als fysieke appblokker"],
+  ["/schermtijd-zonder-abonnement/", "Schermtijd beperken zonder abonnement"],
+];
+---
+<nav aria-labelledby="guides-title" class="guides">
+  <h2 id="guides-title">Verder lezen</h2>
+  <ul>
+    {guides.filter(([url]) => url !== Astro.url.pathname).map(([url, label]) => (
+      <li><a href={url}>{label}<span aria-hidden="true">↗</span></a></li>
+    ))}
+  </ul>
+</nav>
+<style>
+  .guides { display: grid; grid-template-columns: 2fr 3fr; align-items: start; gap: clamp(24px, 5vw, 72px); padding-bottom: clamp(40px, 6vw, 84px); }
+  h2 { font: italic clamp(36px, 4vw, 56px)/1 Georgia, serif; color: #65536b; letter-spacing: -.06em; }
+  a { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid #cfcec3; padding-block: 16px; font-size: clamp(17px, 1.4vw, 21px); font-weight: 500; }
+  a:hover { text-decoration: underline; }
+  span { color: #65536b; }
+  @media(max-width:840px) { .guides { grid-template-columns: 1fr; } }
+</style>

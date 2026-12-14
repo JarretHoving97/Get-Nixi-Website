@@ -1,0 +1,15 @@
+---
+import PuckRequest from "../components/PuckRequest.astro";
+import Guide from "../layouts/Guide.astro";
+import { price } from "../appStore";
+---
+<Guide title="Je eigen NFC-tag als fysieke appblokker" description="Een NFC-sticker in de gang kan al genoeg zijn om je telefoon anders te gebruiken. Wil je weer bij je apps? Dan sta je even op om de sticker te scannen.">
+  <h2>Wat kost een fysieke appblokker?</h2>
+  <p>Sommige fysieke appblokkers kosten € 50 of meer. Heb je al een geschikte NFC-tag? Dan heb je met Nixi voor eenmalig € {price.replace(".", ",")} een alternatief. Anders komen daar de kosten van een <a href="/nfc-tag/">beschrijfbare NFC-tag</a> bij.</p>
+  <PuckRequest />
+  <h2>Waar leg je de tag neer?</h2>
+  <p>Kies een plek waar je vanzelf langskomt als je aan een pauze wilt beginnen. Wil je ’s avonds minder scrollen? Plak dan een NFC-sticker aan de binnenkant van je badkamerkastje en scan hem na het tandenpoetsen.</p>
+  <p>De volgende ochtend kun je je apps daar weer openen. Gebruik je je telefoon in bed als wekker? Laat de klok dan buiten je selectie.</p>
+  <h2>Eerst uitproberen, dan vastplakken</h2>
+  <p>Laat het beschermpapier een paar dagen op de sticker zitten. Zo kun je rustig uitzoeken welke plek bij je past. Voor je werk kun je een tweede tag instellen.</p>
+</Guide>

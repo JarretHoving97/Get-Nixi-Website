@@ -1,15 +1,16 @@
 ---
+import PuckRequest from "../components/PuckRequest.astro";
 import "../styles/global.css";
 import { Image } from "astro:assets";
 import ready from "../assets/nixi-ready.png";
 import active from "../assets/nixi-active.png";
 import settings from "../assets/nixi-settings.png";
 import SEO from "../components/SEO.astro";
-import { store } from "../appStore";
+import Guides from "../components/Guides.astro";
+import { price, store } from "../appStore";
 const screenshot = { widths: [180, 256, 384, 512, 768], quality: 88, format: "webp" as const };
 const phoneSizes = "(max-width: 720px) 33vw, (max-width: 1380px) 17vw, 234px";
 const description = "Wil je minder tijd op je iPhone doorbrengen? Met Nixi blokkeer je afleidende apps en websites met je eigen NFC-tag. Scan opnieuw om ze weer te openen.";
-const price = "4.99";
 const appSchema = {
   "@context": "https://schema.org",
   "@type": "MobileApplication",
@@ -62,6 +63,7 @@ const steps = [
   </div>
   <Image class="settings-screen" src={settings} {...screenshot} width={512} sizes="clamp(168px, 24vw, 244px)" loading="lazy" decoding="async" alt="Het instellingenscherm van Nixi met de NFC-tag, weergave en trilfeedback."/>
 </section>
+<PuckRequest />
 <section class="faq" id="faq" aria-labelledby="faq-heading">
   <h2 id="faq-heading">Veelgestelde vragen</h2>
   <div>
@@ -80,6 +82,10 @@ const steps = [
     <details>
       <summary>Welke NFC-tag heb ik nodig?</summary>
       <p>Kies een beschrijfbare NFC-tag die NDEF ondersteunt, bijvoorbeeld een NTAG213-sticker.</p>
+    </details>
+    <details>
+      <summary>Kan ik de Nixi Puck al bestellen?</summary>
+      <p>Je kunt je <a href="#puck">vrijblijvend aanmelden voor de Nixi Puck</a>. Bij voldoende interesse start de productie. Je beslist daarna pas of je bestelt.</p>
     </details>
     <details>
       <summary>Kan ik meerdere NFC-tags gebruiken?</summary>
@@ -103,6 +109,7 @@ const steps = [
     </details>
   </div>
 </section>
+<Guides />
 </main>
 <footer class="mx-auto max-w-[1380px] px-[5vw] pb-8"><a class="underline" href="/privacy/">Privacybeleid</a></footer>
 </body></html>
@@ -146,8 +153,8 @@ const steps = [
   .faq summary::after { content: "+"; color: #65536b; font: 26px/1 Georgia, serif; }
   .faq details[open] summary::after { content: "−"; }
   .faq summary:focus-visible { outline: 3px solid #765280; outline-offset: 3px; }
-  .faq p { max-width: 62ch; padding-bottom: 22px; color: #54574e; line-height: 1.55; }
-  .faq a { text-decoration: underline; }
+  .faq :global(p) { max-width: 62ch; padding-bottom: 22px; color: #54574e; line-height: 1.55; }
+  .faq :global(a) { text-decoration: underline; }
 
   @media (max-width: 840px) {
     .faq { grid-template-columns: 1fr; }

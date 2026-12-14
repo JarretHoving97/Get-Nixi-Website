@@ -1,0 +1,12 @@
+---
+import Guide from "../layouts/Guide.astro";
+import { price } from "../appStore";
+---
+<Guide title="Schermtijd beperken zonder abonnement" description="Wil je minder scrollen zonder maandelijkse kosten? Begin met de instellingen van je iPhone of gebruik een NFC-tag om je pauzes zelf te starten en te stoppen.">
+  <h2>Begin met Schermtijd op je iPhone</h2>
+  <p>Wil je een dagelijkse limiet voor een app? Ga naar <strong>Instellingen → Schermtijd → Applimieten</strong> en kies de app en de tijd die je eraan wilt besteden. Dit zit al op je iPhone.</p>
+  <h2>Wanneer is een NFC-tag handig?</h2>
+  <p>Misschien vind je het prima om een halfuur te scrollen, zolang dat maar niet tijdens het eten is. Dan is een <a href="/fysieke-appblokker/">fysieke appblokker</a> een alternatief voor een daglimiet. Scan je tag als je de tafel dekt en opnieuw na de afwas. Het maakt dan niet uit hoe laat je eet.</p>
+  <h2>Wat betaal je eenmalig?</h2>
+  <p>Nixi kost € {price.replace(".", ",")} in de App Store. Je gebruikt je eigen NFC-tag of koopt er een apart. Je hoeft geen abonnement af te sluiten of een Nixi-account aan te maken.</p>
+</Guide>

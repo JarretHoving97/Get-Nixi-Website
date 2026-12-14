@@ -1,0 +1,40 @@
+---
+import { Image } from "astro:assets";
+import puck from "../assets/nixi-puck.png";
+
+const subject = "Interesse in de Nixi Puck";
+const message = "Hoi Jarret,\r\n\r\nIk heb interesse in de Nixi Puck. Laat je me weten of de eerste serie doorgaat en wat de prijs, verzendkosten en levertijd zijn?\r\n\r\nGroetjes,";
+const mailto = `mailto:jarret.developer@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+---
+<div class="puck-container">
+<section id="puck" aria-labelledby="puck-heading">
+  <figure>
+    <Image src={puck} alt="Een iPhone met het Nixi-scanvenster tegen een crèmekleurige puck met het Nixi-logo in reliëf." widths={[400, 720, 1080, 1440]} sizes="(max-width: 900px) 90vw, 540px" width={720} format="webp" loading="lazy" />
+    <figcaption>Conceptbeeld</figcaption>
+  </figure>
+  <div>
+    <h2 id="puck-heading">De Nixi Puck</h2>
+    <p>Liever een losse puck dan een sticker? Leg deze 3D-geprinte NFC-puck op een vaste plek en scan hem met je iPhone om je pauze te starten of te stoppen.</p>
+    <p><strong>Bij voldoende aanmeldingen print ik de eerste serie.</strong> Meld je nu aan en je krijgt bij aankoop van één puck een tweede cadeau. Eentje voor thuis, eentje voor op je werk.</p>
+    <p>Richtprijs € 19,95 voor beide pucks, exclusief verzending. De app koop je apart.</p>
+    <a class="store" href={mailto}>Meld je vrijblijvend aan via e-mail ↗</a>
+    <p class="note">Je aanmelding is geen bestelling. Je betaalt nu niets. Stuur de e-mail om je aan te melden. Je hoort per mail of de serie doorgaat en beslist dan pas of je bestelt.</p>
+  </div>
+</section>
+</div>
+<style>
+  .puck-container { container-type: inline-size; }
+  #puck { margin-top: clamp(36px, 5vw, 72px); background: #f1e7ef; border-radius: 28px; overflow: hidden; }
+  figure { position: relative; }
+  img { width: 100%; height: auto; }
+  figcaption { position: absolute; bottom: 14px; left: 16px; background: #fbf8f2; font-size: 13px; padding: 4px 10px; border-radius: 16px; }
+  #puck > div { padding: clamp(20px, 4cqw, 48px); }
+  #puck h2 { font-size: clamp(32px, 5cqw, 48px); font-weight: 620; line-height: 1.05; letter-spacing: -.06em; margin: 0; }
+  #puck p { font-size: 17px; line-height: 1.5; margin-top: 16px; color: #414438; }
+  #puck .store { display: inline-block; font-size: 16px; font-weight: 600; line-height: 1.35; margin-top: 22px; padding: 14px 20px; }
+  #puck .note { font-size: 14px; }
+  @container (min-width: 900px) {
+    #puck { display: grid; grid-template-columns: 46% 54%; align-items: center; }
+    img { border-radius: 0 22px 22px 0; }
+  }
+</style>
