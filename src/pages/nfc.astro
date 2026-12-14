@@ -1,7 +1,7 @@
 ---
 import "../styles/global.css";
+import AppStoreBadge from "../components/AppStoreBadge.astro";
 import SEO from "../components/SEO.astro";
-import { store } from "../appStore";
 ---
 <!doctype html>
 <html lang="nl">
@@ -17,7 +17,7 @@ import { store } from "../appStore";
     <main class="copy">
       <h1>Je NFC-tag is ingesteld voor Nixi.</h1>
       <p>Open Nixi en scan deze tag in de app om je pauze te starten of te beëindigen.</p>
-      <a class="pill" href={store}>Download Nixi in de App Store</a>
+      <AppStoreBadge />
     </main>
   </body>
 </html>

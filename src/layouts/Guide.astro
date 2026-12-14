@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import AppStoreBadge from "../components/AppStoreBadge.astro";
 import SEO from "../components/SEO.astro";
 import Guides from "../components/Guides.astro";
 import { price, store } from "../appStore";
@@ -25,7 +26,7 @@ const { title, description } = Astro.props;
         <aside>
           <h2>Probeer Nixi</h2>
           <p>Eenmalig € {price.replace(".", ",")} voor iPhone met iOS 18 of hoger. Je hebt een eigen NFC-tag nodig. Nixi werkt offline en zonder account.</p>
-          <a class="store" href={store}>Download in de <strong>App Store ↗</strong></a>
+          <AppStoreBadge />
           <a href="/#faq">Veelgestelde vragen</a>
         </aside>
       </article>
@@ -40,9 +41,9 @@ const { title, description } = Astro.props;
   article :global(h2) { font-size: clamp(25px, 3vw, 34px); font-weight: 600; letter-spacing: -.04em; line-height: 1.15; margin-top: 40px; }
   article :global(p) { color: #54574e; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.6; margin-top: 14px; }
   article .intro { font: italic clamp(23px, 2.5vw, 30px)/1.35 Georgia, serif; color: #65536b; margin-top: 24px; }
-  article :global(a:not(.store)) { text-decoration: underline; text-underline-offset: 3px; }
+  article :global(a:not(.app-store-badge)) { text-decoration: underline; text-underline-offset: 3px; }
   aside { margin-top: 48px; padding: clamp(22px, 4vw, 42px); background: #eee2ed; border-radius: 28px; }
   aside h2 { margin-top: 0; }
-  aside .store { margin: 22px 24px 0 0; vertical-align: middle; }
+  aside :global(.app-store-badge) { margin: 22px 24px 0 0; vertical-align: middle; }
   aside a:last-child { display: inline-block; margin-top: 22px; vertical-align: middle; }
 </style>
