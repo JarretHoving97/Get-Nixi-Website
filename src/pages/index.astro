@@ -2,6 +2,19 @@
 import "../styles/global.css";
 import SEO from "../components/SEO.astro";
 import { store } from "../appStore";
+const description = "Wil je minder tijd op je iPhone doorbrengen? Met Nixi blokkeer je afleidende apps en websites met je eigen NFC-tag. Scan opnieuw om ze weer te openen.";
+const appSchema = {
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  name: "Nixi",
+  description,
+  operatingSystem: "iOS",
+  availableOnDevice: "iPhone",
+  url: Astro.site?.href,
+  downloadUrl: store,
+  featureList: "Apps en websites blokkeren met een eigen NFC-tag",
+};
+
 const steps = [
   ["Stel je NFC-tag in.", "Stel je eigen tag in via Instellingen in Nixi. Leg hem op een plek waar je voor moet opstaan."],
   ["Start je pauze.", "Kies welke apps en websites je wilt blokkeren. Tik op ‘Start je pauze’ en houd je iPhone bij je tag."],
@@ -13,8 +26,9 @@ const steps = [
   <head>
     <SEO
       title="Nixi – Blokkeer apps op je iPhone met een NFC-tag"
-      description="Wil je minder tijd op je iPhone doorbrengen? Met Nixi blokkeer je afleidende apps en websites met je eigen NFC-tag. Scan opnieuw om ze weer te openen."
+      description={description}
     />
+    <script type="application/ld+json" set:html={JSON.stringify(appSchema).replace(/</g, "\\u003c")} />
   </head>
 <body>
 <header><a class="brand" href="/" aria-label="Nixi, startpagina"><img src="/images/nixi.svg" alt=""/>nixi</a><nav><a href="#werking">Hoe het werkt</a><a class="pill" href={store}>Download ↗</a></nav></header>
