@@ -45,7 +45,7 @@ const steps = [
 <section class="hero" aria-labelledby="headline">
 <div class="copy"><h1 id="headline">Eén scan.<br/><em>Meer focus.</em></h1>
 <p>Scan je NFC-tag om afleidende apps en websites op je iPhone te blokkeren. Wil je ze weer openen? Loop terug naar je tag en scan opnieuw.</p>
-<p><strong>Je hebt je eigen NFC-tag nodig.</strong> Gebruik een beschrijfbare tag die NDEF ondersteunt, bijvoorbeeld een NTAG213-sticker.</p>
+<p><strong>Je hebt je eigen NFC-tag nodig.</strong> Je kunt zelf een <a class="underline" href="/nfc-tag/">NFC-sticker instellen</a>.</p>
 <div id="download">
 <AppStoreBadge />
 </div></div>
@@ -56,6 +56,36 @@ const steps = [
 </div>
 </section>
 <section class="how" id="werking"><h2>Hoe het werkt</h2><ol>{steps.map(([title, body]) => <li><h3>{title}</h3><p>{body}</p></li>)}</ol></section>
+<section class="benefits" aria-labelledby="benefits-title">
+  <h2 id="benefits-title">Waarom Nixi?</h2>
+  <ul>
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5a8 8 0 1 0 0 14M4 10h11M4 14h10"/></svg>
+      <h3>€ {price.replace(".", ",")} eenmalig</h3>
+      <p>Geen abonnement.</p>
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="7" r="4"/><path d="M3 21v-2a7 6 0 0 1 11-5M15 18l2 2 5-6"/></svg>
+      <h3>Geen account</h3>
+      <p>Je kunt meteen aan de slag.</p>
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M8 5a14 14 0 0 1 14 3M2 8l2-1M5 12q2-2 4-2m4 0q3 0 6 2M8 16q4-3 8 0M12 20h.01"/></svg>
+      <h3>Volledig offline</h3>
+      <p>Je instellingen blijven op je iPhone.</p>
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4a1 1 0 0 1 1-1h8l10 10-9 9L3 12Z"/><circle cx="8" cy="8" r="1.5"/></svg>
+      <h3>Je eigen NFC-tag</h3>
+      <p>Een beschrijfbare NFC-sticker is al genoeg.</p>
+    </li>
+  </ul>
+</section>
+<section class="story" aria-labelledby="story-title">
+  <h2 id="story-title">Het begon met een <em>kerstcadeau.</em></h2>
+  <p>Toen ik Nikki vroeg wat ze voor kerst wilde, liet ze me een puck van € 80 zien om minder te scrollen. Ik vroeg me af of een simpele NFC-sticker ook zou werken.</p>
+  <a href="/over-nixi/">Lees het verhaal achter Nixi →</a>
+</section>
 <PuckRequest />
 <section class="faq" id="faq" aria-labelledby="faq-heading">
   <h2 id="faq-heading">Veelgestelde vragen</h2>
@@ -102,20 +132,38 @@ const steps = [
     </details>
   </div>
 </section>
-<section class="story" aria-labelledby="story-title">
-  <h2 id="story-title">Het begon met een <em>kerstcadeau.</em></h2>
-  <p>Toen ik Nikki vroeg wat ze voor kerst wilde, liet ze me een puck van € 80 zien om minder te scrollen. Ik vroeg me af of een simpele NFC-sticker ook zou werken.</p>
-  <a href="/over-nixi/">Lees het verhaal achter Nixi →</a>
+<section class="download-again" aria-labelledby="download-title">
+  <h2 id="download-title">Klaar voor <em>meer focus?</em></h2>
+  <AppStoreBadge />
 </section>
 <Guides />
 </main>
-<footer class="mx-auto max-w-[1380px] px-[5vw] pb-8"><a class="underline" href="/privacy/">Privacybeleid</a></footer>
+<footer class="mx-auto max-w-[1380px] px-[5vw] pb-8 flex flex-wrap gap-6"><a class="underline" href="/privacy/">Privacybeleid</a><a class="underline" href="mailto:jarret.developer@gmail.com">Contact</a></footer>
 </body></html>
 
 <style>
-  .story { margin-bottom: clamp(44px, 6vw, 84px); padding: clamp(24px, 5vw, 64px); border-radius: 28px; background: #eee2ed; }
-  .story h2 { font-size: clamp(30px, 4vw, 56px); font-weight: 620; line-height: 1.08; letter-spacing: -.055em; }
-  .story em { font-family: Georgia, serif; font-weight: 400; color: #65536b; }
+  .benefits { margin-block: clamp(44px, 6vw, 84px); }
+  .benefits h2 { font-size: clamp(32px, 3vw, 48px); font-weight: 620; letter-spacing: -.06em; }
+  .benefits ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px 20px; margin-top: 22px; }
+  .benefits svg { width: 48px; padding: 11px; background: #ecdeee; border-radius: 50%; stroke: #59455f; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .benefits h3 { margin: 14px 0 4px; font-size: clamp(18px, 1.7vw, 23px); font-weight: 600; letter-spacing: -.04em; }
+  .benefits p { color: #54574e; line-height: 1.5; }
+  .download-again { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(44px, 6vw, 84px); background: #262a21; color: #fbf8f2; }
+  .download-again em { color: #e3c9e6; }
+  @media(max-width: 900px) { .benefits ul { grid-template-columns: repeat(2, 1fr); } }
+  @media(max-width: 480px) {
+    .benefits ul { grid-template-columns: 1fr; gap: 20px; }
+    .benefits li { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; }
+    .benefits svg { grid-row: span 2; }
+    .benefits h3 { margin: 0; }
+    header nav { gap: 8px; }
+    header .pill { padding-inline: 10px; }
+  }
+  .story, .download-again { padding: clamp(24px, 5vw, 64px); border-radius: 28px; }
+  .story { background: #eee2ed; }
+  .story h2, .download-again h2 { font-size: clamp(30px, 4vw, 56px); font-weight: 620; line-height: 1.08; letter-spacing: -.055em; }
+  .story em, .download-again em { font-family: Georgia, serif; font-weight: 400; }
+  .story em { color: #65536b; }
   .story p { max-width: 56ch; margin-block: 18px; font-size: 18px; line-height: 1.55; color: #54574e; }
   .story a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
   .how { padding-bottom: 0; }
