@@ -9,12 +9,14 @@ import { store } from "../appStore";
 const screenshot = { widths: [180, 256, 384, 512, 768], quality: 88, format: "webp" as const };
 const phoneSizes = "(max-width: 720px) 33vw, (max-width: 1380px) 17vw, 234px";
 const description = "Wil je minder tijd op je iPhone doorbrengen? Met Nixi blokkeer je afleidende apps en websites met je eigen NFC-tag. Scan opnieuw om ze weer te openen.";
+const price = "4.99";
 const appSchema = {
   "@context": "https://schema.org",
   "@type": "MobileApplication",
   name: "Nixi",
   description,
-  operatingSystem: "iOS",
+  operatingSystem: "iOS 18 of hoger",
+  offers: { "@type": "Offer", price, priceCurrency: "EUR", url: store },
   availableOnDevice: "iPhone",
   url: Astro.site?.href,
   downloadUrl: store,
@@ -60,6 +62,47 @@ const steps = [
   </div>
   <Image class="settings-screen" src={settings} {...screenshot} width={512} sizes="clamp(168px, 24vw, 244px)" loading="lazy" decoding="async" alt="Het instellingenscherm van Nixi met de NFC-tag, weergave en trilfeedback."/>
 </section>
+<section class="faq" id="faq" aria-labelledby="faq-heading">
+  <h2 id="faq-heading">Veelgestelde vragen</h2>
+  <div>
+    <details>
+      <summary>Heb ik een account nodig voor Nixi?</summary>
+      <p>Nee, je kunt Nixi gebruiken zonder een account aan te maken.</p>
+    </details>
+    <details>
+      <summary>Wat kost Nixi?</summary>
+      <p>Je betaalt eenmalig € {price.replace(".", ",")} in de <a href={store}>App Store</a>. Je hebt geen abonnement nodig. Je zorgt zelf voor een NFC-tag.</p>
+    </details>
+    <details>
+      <summary>Werkt Nixi op mijn iPhone?</summary>
+      <p>Je hebt een iPhone met iOS 18 of hoger nodig.</p>
+    </details>
+    <details>
+      <summary>Welke NFC-tag heb ik nodig?</summary>
+      <p>Kies een beschrijfbare NFC-tag die NDEF ondersteunt, bijvoorbeeld een NTAG213-sticker.</p>
+    </details>
+    <details>
+      <summary>Kan ik meerdere NFC-tags gebruiken?</summary>
+      <p>Ja, je kunt bijvoorbeeld één tag thuis gebruiken en een tweede op je werk.</p>
+    </details>
+    <details>
+      <summary>Welke apps en websites kan ik blokkeren?</summary>
+      <p>Je kiest zelf welke apps en websites je blokkeert. Blokkeer je bijvoorbeeld TikTok of Instagram, dan blokkeert Nixi ook de bijbehorende website.</p>
+    </details>
+    <details>
+      <summary>Werkt Nixi zonder internet?</summary>
+      <p>Ja, Nixi werkt volledig offline.</p>
+    </details>
+    <details>
+      <summary>Wat als ik mijn NFC-tag kwijtraak?</summary>
+      <p>Je kunt een nieuwe tag gebruiken. Open Nixi, ga naar <strong>Instellingen → NFC-tag instellen</strong> en volg de stappen om je nieuwe tag te programmeren.</p>
+    </details>
+    <details>
+      <summary>Kan ik in een noodgeval de blokkade opheffen zonder tag?</summary>
+      <p>Ja. Verwijder Nixi van je iPhone om alle geblokkeerde apps weer te kunnen gebruiken. Daarna kun je Nixi met hetzelfde Apple Account gratis opnieuw downloaden uit de App Store.</p>
+    </details>
+  </div>
+</section>
 </main>
 <footer class="mx-auto max-w-[1380px] px-[5vw] pb-8"><a class="underline" href="/privacy/">Privacybeleid</a></footer>
 </body></html>
@@ -76,6 +119,41 @@ const steps = [
     background: #eee2ed;
   }
 
+  .faq {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: clamp(24px, 5vw, 72px);
+    padding-block: clamp(40px, 6vw, 84px);
+  }
+
+  .faq details { border-top: 1px solid #cfcec3; }
+  .faq details:last-child { border-bottom: 1px solid #cfcec3; }
+  .faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 20px;
+    cursor: pointer;
+    font-size: clamp(18px, 1.5vw, 22px);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -.025em;
+    list-style: none;
+  }
+
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: #65536b; font: 26px/1 Georgia, serif; }
+  .faq details[open] summary::after { content: "−"; }
+  .faq summary:focus-visible { outline: 3px solid #765280; outline-offset: 3px; }
+  .faq p { max-width: 62ch; padding-bottom: 22px; color: #54574e; line-height: 1.55; }
+  .faq a { text-decoration: underline; }
+
+  @media (max-width: 840px) {
+    .faq { grid-template-columns: 1fr; }
+  }
+
+  .faq h2,
   .settings-copy h2 {
     font-size: clamp(32px, 3vw, 48px);
     font-weight: 620;
