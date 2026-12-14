@@ -25,9 +25,9 @@ const appSchema = {
 };
 
 const steps = [
-  ["Stel je NFC-tag in.", "Stel je eigen tag in via Instellingen in Nixi. Leg hem op een plek waar je voor moet opstaan."],
+  ["Stel je NFC-tag in.", "Stel je tag in via Instellingen in Nixi. Leg hem buiten handbereik, bijvoorbeeld in een andere kamer."],
   ["Start je pauze.", "Kies welke apps en websites je wilt blokkeren. Tik op ‘Start je pauze’ en houd je iPhone bij je tag."],
-  ["Loop terug naar je tag.", "Wil je je apps en websites weer openen? Loop naar je tag en scan hem opnieuw in Nixi."],
+  ["Loop terug naar je tag.", "Scan opnieuw om je apps en websites vrij te geven. Die paar stappen geven je even de tijd om te bedenken of je echt wilt scrollen."],
 ];
 ---
 <!doctype html>
@@ -45,7 +45,7 @@ const steps = [
 <section class="hero" aria-labelledby="headline">
 <div class="copy"><h1 id="headline">Eén scan.<br/><em>Meer focus.</em></h1>
 <p>Scan je NFC-tag om afleidende apps en websites op je iPhone te blokkeren. Wil je ze weer openen? Loop terug naar je tag en scan opnieuw.</p>
-<p><strong>Je hebt je eigen NFC-tag nodig.</strong> Je kunt zelf een <a class="underline" href="/nfc-tag/">NFC-sticker instellen</a>.</p>
+<p>Voor Nixi heb je een eigen NFC-tag nodig.<br/><a class="underline underline-offset-4" href="/nfc-tag/">Wat is een NFC-tag?</a></p>
 <div id="download">
 <AppStoreBadge />
 </div></div>
@@ -77,13 +77,13 @@ const steps = [
     <li>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4a1 1 0 0 1 1-1h8l10 10-9 9L3 12Z"/><circle cx="8" cy="8" r="1.5"/></svg>
       <h3>Je eigen NFC-tag</h3>
-      <p>Een beschrijfbare NFC-sticker is al genoeg.</p>
+      <p>Kies zelf welke NFC-tag je gebruikt.</p>
     </li>
   </ul>
 </section>
 <section class="story" aria-labelledby="story-title">
   <h2 id="story-title">Het begon met een <em>kerstcadeau.</em></h2>
-  <p>Toen ik Nikki vroeg wat ze voor kerst wilde, liet ze me een puck van € 80 zien om minder te scrollen. Ik vroeg me af of een simpele NFC-sticker ook zou werken.</p>
+  <p>Toen ik Nikki vroeg wat ze voor kerst wilde, liet ze me een puck van € 80 zien om minder te scrollen. Ik dacht meteen dat je flink kon besparen door de app los te kopen en zelf voor een NFC-tag te zorgen.</p>
   <a href="/over-nixi/">Lees het verhaal achter Nixi →</a>
 </section>
 <PuckRequest />
@@ -104,7 +104,7 @@ const steps = [
     </details>
     <details>
       <summary>Welke NFC-tag heb ik nodig?</summary>
-      <p>Kies een beschrijfbare NFC-tag die NDEF ondersteunt, bijvoorbeeld een NTAG213-sticker.</p>
+      <p>Kies een beschrijfbare NFC-tag die NDEF ondersteunt, bijvoorbeeld een tag met een NTAG213-chip.</p>
     </details>
     <details>
       <summary>Kan ik de Nixi Puck al bestellen?</summary>

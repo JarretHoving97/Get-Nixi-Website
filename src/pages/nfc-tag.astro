@@ -2,19 +2,32 @@
 import PuckRequest from "../components/PuckRequest.astro";
 import Guide from "../layouts/Guide.astro";
 ---
-<Guide title="Zelf een NFC-tag programmeren met je iPhone" description="Met Nixi programmeer je zelf een NFC-sticker om apps en websites te blokkeren. Je hebt alleen je iPhone, Nixi en een beschrijfbare tag nodig.">
-  <h2>Waar let je op bij aankoop?</h2>
-  <p>Controleer in de productomschrijving of je gegevens op de tag kunt schrijven en of hij NDEF ondersteunt. NDEF is het formaat waarin Nixi informatie op de tag zet. Een tag die je alleen kunt uitlezen, kun je niet zelf instellen.</p>
-  <p>Een NTAG213-sticker is een geschikte keuze.</p>
-  <h2 id="programmeren">Zo programmeer je de NFC-tag met Nixi</h2>
+<Guide title="Wat is een NFC-tag?" description="Een NFC-tag is een kleine chip met een antenne, bijvoorbeeld in een kaart of sleutelhanger. Je scant hem door de bovenkant van je iPhone er vlak bij te houden.">
+  <h2>Hoe werkt NFC?</h2>
+  <p>NFC staat voor <span lang="en">Near Field Communication</span>. Misschien ken je het al van contactloos betalen. Je iPhone en de tag wisselen op een paar centimeter afstand informatie uit. De tag krijgt tijdens het scannen energie van je telefoon en heeft dus geen batterij nodig.</p>
+  <h2>Wat doet de tag in Nixi?</h2>
+  <p>Met Nixi blokkeer je tijdelijk de apps en websites die je afleiden. Je kiest zelf welke je blokkeert. Scan je NFC-tag om je pauze te starten en scan opnieuw wanneer je die wilt beëindigen.</p>
+  <p>Leg je tag buiten handbereik, bijvoorbeeld in een andere kamer. Doordat je eerst naar de tag moet lopen, heb je even de tijd om te bedenken of je echt wilt scrollen.</p>
+  <p><strong>Bijvoorbeeld voor het slapengaan.</strong> Blokkeer je sociale media en scan je tag buiten de slaapkamer. Zo blijf je in bed niet eindeloos scrollen en moet je de volgende ochtend eerst uit bed om je apps weer te openen.</p>
+  <h2>Welke NFC-tag heb ik nodig?</h2>
+  <p>Kies een <strong>beschrijfbare NFC-tag die NDEF ondersteunt</strong>, bijvoorbeeld een tag met een NTAG213-chip. NDEF is het formaat waarin Nixi gegevens op de tag zet. Je hebt geen speciale Nixi Puck nodig.</p>
+  <h2>Waar koop je een NFC-tag?</h2>
+  <p>Voor Nixi heb je aan één tag genoeg. Vergelijk het aanbod en controleer bij de verkoper of de tag beschrijfbaar is en NDEF ondersteunt.</p>
+  <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-3">
+    <li><a href="https://www.bol.com/nl/nl/s/?searchtext=NTAG213+NFC+tags">Bekijk NFC-tags op bol.com ↗</a></li>
+    <li><a href="https://www.amazon.nl/s?k=NTAG213+NFC+tags">Bekijk NFC-tags op Amazon.nl ↗</a></li>
+  </ul>
+  <h2 id="programmeren">Stel je NFC-tag in met Nixi</h2>
   <p><strong>Gebruik een lege tag of eentje waarvan je de inhoud kunt missen.</strong> Als Nixi de tag programmeert, vervangt de app de bestaande inhoud.</p>
   <ol class="list-decimal pl-6">
-    <li><p>Open Nixi en ga naar <strong>Instellingen → NFC-tag instellen</strong>.</p></li>
-    <li><p>Tik op <strong>NFC-tag instellen</strong>. Houd de bovenkant van je iPhone bij één tag tegelijk.</p></li>
+    <li><p><strong>Open Nixi op je iPhone.</strong> Bij het eerste gebruik kom je tijdens de uitleg vanzelf bij het scherm ‘NFC-tag instellen’. Heb je de uitleg al doorlopen? Ga dan in Nixi naar <strong>Instellingen → NFC-tag instellen</strong>.</p></li>
+    <li><p>Tik op <strong>NFC-tag instellen</strong>.</p></li>
+    <li><p>Houd de bovenkant van je iPhone bij één tag tegelijk.</p></li>
     <li><p>Houd je iPhone stil tot je de melding ‘Je NFC-tag is klaar voor Nixi’ ziet. Je kunt de tag nu gebruiken om een pauze te starten en te stoppen.</p></li>
   </ol>
-  <h2>Test je sticker voordat je hem vastplakt</h2>
-  <p>Leg de sticker met het beschermpapier er nog op waar je hem wilt gebruiken. Kies een app die je even kunt missen en start een pauze met de tag. Scan opnieuw om te controleren of je de app weer kunt openen.</p>
+  <p>Heb je nog geen tag? Tik tijdens de uitleg op ‘Ik heb nog geen NFC-tag’. Je kunt de tag later via Instellingen in Nixi instellen.</p>
+  <h2>Test je NFC-tag</h2>
+  <p>Kies een app die je even kunt missen en start een pauze met de tag. Scan opnieuw om te controleren of je de app weer kunt openen.</p>
   <h2>Thuis en op je werk</h2>
   <p>Je kunt meerdere tags instellen. Leg er bijvoorbeeld één in de hal en één bij de koffiehoek op kantoor. Ben je een tag kwijt? Je kunt via dezelfde instelling een nieuwe tag programmeren.</p>
   <PuckRequest />
