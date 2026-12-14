@@ -39,3 +39,11 @@ const imageAlt = "Nixi – Eén scan. Meer focus. Blokkeer apps op je iPhone met
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32" />
 <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
 <link rel="manifest" href="/site.webmanifest" />
+{import.meta.env.PROD && !noindex && (
+  <script
+    is:inline
+    type="module"
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon='{"token":"b6ede930eea344bcade8e052a0b8799b"}'
+  ></script>
+)}
