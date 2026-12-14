@@ -1,7 +1,13 @@
 ---
 import "../styles/global.css";
+import { Image } from "astro:assets";
+import ready from "../assets/nixi-ready.png";
+import active from "../assets/nixi-active.png";
+import settings from "../assets/nixi-settings.png";
 import SEO from "../components/SEO.astro";
 import { store } from "../appStore";
+const screenshot = { widths: [180, 256, 384, 512, 768], quality: 88, format: "webp" as const };
+const phoneSizes = "(max-width: 720px) 33vw, (max-width: 1380px) 17vw, 234px";
 const description = "Wil je minder tijd op je iPhone doorbrengen? Met Nixi blokkeer je afleidende apps en websites met je eigen NFC-tag. Scan opnieuw om ze weer te openen.";
 const appSchema = {
   "@context": "https://schema.org",
@@ -42,8 +48,8 @@ const steps = [
 </div></div>
 <div class="stage">
   <div class="rings" aria-hidden="true"></div>
-  <img class="phone front" src="/images/nixi-ready.png" width="1206" height="2622" alt="Het lichte Nixi-startscherm met de knop Start je pauze." fetchpriority="high"/>
-  <img class="phone rear" src="/images/nixi-active.png" width="1206" height="2622" alt="Een actieve pauze in donkere modus, met de knop Beëindig je pauze."/>
+  <Image class="phone front" src={ready} {...screenshot} width={512} sizes={phoneSizes} loading="eager" alt="Het lichte Nixi-startscherm met de knop Start je pauze." fetchpriority="high"/>
+  <Image class="phone rear" src={active} {...screenshot} width={512} sizes={phoneSizes} loading="eager" alt="Een actieve pauze in donkere modus, met de knop Beëindig je pauze."/>
 </div>
 </section>
 <section class="how" id="werking"><h2>Hoe het werkt</h2><ol>{steps.map(([title, body]) => <li><h3>{title}</h3><p>{body}</p></li>)}</ol></section>
@@ -52,7 +58,7 @@ const steps = [
     <h2 id="settings-heading">Jouw Nixi-instellingen</h2>
     <p>Stel je NFC-tag in, kies een lichte of donkere weergave en zet trilfeedback naar wens aan of uit.</p>
   </div>
-  <img class="settings-screen" src="/images/nixi-settings.png" width="1206" height="2622" loading="lazy" decoding="async" alt="Het instellingenscherm van Nixi met de NFC-tag, weergave en trilfeedback."/>
+  <Image class="settings-screen" src={settings} {...screenshot} width={512} sizes="clamp(168px, 24vw, 244px)" loading="lazy" decoding="async" alt="Het instellingenscherm van Nixi met de NFC-tag, weergave en trilfeedback."/>
 </section>
 </main>
 <footer class="mx-auto max-w-[1380px] px-[5vw] pb-8"><a class="underline" href="/privacy/">Privacybeleid</a></footer>
